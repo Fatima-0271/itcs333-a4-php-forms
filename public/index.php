@@ -15,19 +15,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!validate_required($name)) {
         $errors["name"] = "Name is required.";
     } else if (!validate_length($name, 2, 60)) {
-        $errors["name"] = "Name must be 2 to 60 characters.";
+        $errors["name"] = "Name is too short or too long (must be 2 to 60 characters).";
     }
 
     if (!validate_required($email)) {
         $errors["email"] = "Email is required.";
     } else if (!validate_email($email)) {
-        $errors["email"] = "Email is not valid.";
+        $errors["email"] = "Invalid email address.";
     }
 
     if (!validate_required($message)) {
         $errors["message"] = "Message is required.";
     } else if (!validate_length($message, 10, 1000)) {
-        $errors["message"] = "Message must be 10 to 1000 characters.";
+        $errors["message"] = "Message is too short or too long (must be 10 to 1000 characters).";
     }
 
     if (empty($errors)) {
